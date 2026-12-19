@@ -33,7 +33,7 @@ scripts/
 - `Reg_Automations` (registration + selection email workflows)
 - `Payment_Receipt_Onboarding` (green-row onboarding email workflow)
 - `AI_Agent_Automation` (registration welcome email, accepted + reminder emails, and rejection email workflow)
-- `AI_Agents_Cohort_Acceptance` (cohort acceptance payment-confirmation workflow)
+- `AI_Agents_Cohort_Acceptance` (cohort acceptance payment confirmation and cohort-closing thank-you email workflows)
 - `AEF_Submission_Form` (Analytics Engineering Fellowship project-submission form workflow)
 - `AEF_Cohort_2_Registration` (Cohort 2 application acknowledgement workflow)
 - `AEF_Cohort_2_Payment_Confirmation` (Cohort 2 payment-review, receipt, and confirmation workflow)

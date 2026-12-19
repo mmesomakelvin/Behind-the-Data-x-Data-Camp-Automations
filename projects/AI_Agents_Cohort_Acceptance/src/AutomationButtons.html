@@ -61,14 +61,29 @@
   <body>
     <div class="card">
       <h2>AI Agents Cohort Acceptance</h2>
-      <p>Setup the confirmation column, test the email, and run catch-up sends for already confirmed rows.</p>
+      <p>Choose a test email recipient before sending either type of email.</p>
 
-      <button class="btn btn-primary" onclick="runAction('setupPaymentConfirmationAutomation')">
-        Setup Payment Confirmation Automation
-      </button>
       <input id="testEmail" class="input" type="email" placeholder="test@email.com" />
       <button class="btn btn-primary" onclick="saveTestEmail()">
         Save Test Email Recipient
+      </button>
+      <h2>Cohort closing</h2>
+      <p>Preview, test and send the closing thank-you email to the paid fellows.</p>
+      <button class="btn btn-neutral" onclick="runAction('previewCohortClosingEmails')">
+        Preview Cohort Closing Emails
+      </button>
+      <button class="btn btn-warn" onclick="runAction('sendCohortClosingTestEmail')">
+        Send Test Cohort Closing Email
+      </button>
+      <button class="btn btn-primary" onclick="runAction('sendCohortClosingEmails')">
+        LIVE: Send Cohort Closing Emails
+      </button>
+
+      <div id="status" class="status" role="status"></div>
+
+      <h2>Payment confirmation</h2>
+      <button class="btn btn-primary" onclick="runAction('setupPaymentConfirmationAutomation')">
+        Setup Payment Confirmation Automation
       </button>
       <button class="btn btn-warn" onclick="runAction('sendPaymentConfirmationTestEmail')">
         Send Test Payment Confirmation Email
@@ -86,7 +101,6 @@
         Clear Auto Trigger
       </button>
 
-      <div id="status" class="status"></div>
     </div>
 
     <script>
@@ -99,8 +113,8 @@
       function runAction(functionName) {
         setStatus("Running " + functionName + " ...", false);
         google.script.run
-          .withSuccessHandler(function () {
-            setStatus(functionName + " completed.", false);
+          .withSuccessHandler(function (message) {
+            setStatus(message || functionName + " completed.", false);
           })
           .withFailureHandler(function (error) {
             var msg = error && error.message ? error.message : String(error);

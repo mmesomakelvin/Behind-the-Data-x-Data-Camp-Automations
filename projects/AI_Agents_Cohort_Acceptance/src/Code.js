@@ -33,6 +33,10 @@ function onOpen() {
     .addItem("Send Test Payment Confirmation Email", "sendPaymentConfirmationTestEmail")
     .addItem("Send Payment Confirmation Emails (Pending)", "sendPaymentConfirmedEmails")
     .addSeparator()
+    .addItem("Preview Cohort Closing Emails", "previewCohortClosingEmails")
+    .addItem("Send Test Cohort Closing Email", "sendCohortClosingTestEmail")
+    .addItem("LIVE: Send Cohort Closing Emails", "sendCohortClosingEmails")
+    .addSeparator()
     .addItem("Install Auto Trigger", "installPaymentConfirmationTrigger")
     .addItem("Clear Auto Trigger", "clearPaymentConfirmationTrigger")
     .addToUi();

@@ -1,6 +1,6 @@
 # AI_Agents_Cohort_Acceptance
 
-Apps Script project folder for the AI Agents cohort-acceptance payment confirmation workflow.
+Apps Script project folder for the AI Agents cohort-acceptance payment confirmation and closing email workflows.
 
 ## Bound Spreadsheet
 
@@ -65,6 +65,23 @@ That sends only rows where:
 
 - `Payment Confirmed` = `Yes`
 - `Payment Confirmation Email Status` is not already `Sent`
+
+## Cohort closing email
+
+The closing email thanks fellows for participating, confirms that the cohort has officially ended,
+and says that further refund information will be shared separately. The paid fellows are all the
+rows in the acceptance response tab (`gid=1856345302`), using their email addresses and names.
+Only one closing email is sent per valid email address.
+
+1. Refresh the spreadsheet and open `AI Agents Cohort Acceptance` > `Open Automation Buttons`.
+2. Set your test email recipient and select `Send Test Cohort Closing Email` to review the message.
+3. Select `Preview Cohort Closing Emails` to see the number waiting to receive the email.
+4. When ready, choose `LIVE: Send Cohort Closing Emails` and confirm the send.
+
+The three actions are also available directly in the spreadsheet menu. Sending appends `Cohort Closing Email Status`,
+`Cohort Closing Email Error` and `Cohort Closing Email Sent At`. A later run skips addresses marked
+`Sent` or `Sending` and can retry `Failed` rows. If a row remains on `Sending`, check the sender's
+Sent folder before changing its status. Publishing the script or running a test does not send to the fellows.
 
 ## Push
 
