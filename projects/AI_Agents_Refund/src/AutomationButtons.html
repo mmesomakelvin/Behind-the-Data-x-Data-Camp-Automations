@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin: 0; padding: 16px; font: 14px Segoe UI, Arial, sans-serif; color: #0f172a; background: #f6f8fc; }
+    h2 { margin: 0 0 8px; font-size: 17px; }
+    p { margin: 0 0 12px; color: #475569; line-height: 1.5; }
+    section { padding: 14px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 12px; background: white; }
+    button, input { box-sizing: border-box; width: 100%; border-radius: 8px; padding: 10px; margin-bottom: 8px; font: inherit; }
+    button { border: 0; color: white; font-weight: 600; background: #1d4ed8; cursor: pointer; }
+    button.secondary { background: #475569; }
+    button.preview { background: #0f766e; }
+    button:disabled { opacity: .6; cursor: wait; }
+    input { border: 1px solid #cbd5e1; }
+    #status { overflow-wrap: anywhere; min-height: 20px; line-height: 1.5; }
+    #status.error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <section>
+    <h2>Refund email test</h2>
+    <p>Set your email address, then preview or send yourself a test refund confirmation.</p>
+    <input id="testEmail" aria-label="Test email recipient" type="email" placeholder="you@example.com">
+    <button onclick="saveRecipient()">Save Test Email Recipient</button>
+    <button class="preview" onclick="runAction('previewAiAgentsRefundEmail')">Preview Refund Email</button>
+    <button class="secondary" onclick="runAction('sendAiAgentsRefundTestEmail')">Send Test Refund Email</button>
+  </section>
+  <section>
+    <h2>Refund confirmations</h2>
+    <p>Mark Refund as Yes once the bank transfer is complete. Setup enables automatic emails when you mark a refund Yes.</p>
+    <button class="secondary" onclick="runAction('setupAiAgentsRefundEmailAutomation')">Setup Refund Email Automation</button>
+    <button class="preview" onclick="runAction('countAiAgentsRefundEmailsWaiting')">Count Refund Emails Waiting</button>
+    <button onclick="runAction('sendAiAgentsRefundEmailsLive')">LIVE: Send Refund Emails Marked Yes</button>
+    <div id="status" role="status"></div>
+  </section>
+  <script>
+    function setBusy(busy) {
+      document.querySelectorAll('button').forEach(button => { button.disabled = busy; });
+    }
+
+    function setStatus(message, error) {
+      const status = document.getElementById('status');
+      status.textContent = message;
+      status.className = error ? 'error' : '';
+    }
+
+    function runAction(name, value) {
+      setBusy(true);
+      setStatus('Working…', false);
+      const runner = google.script.run.withSuccessHandler(result => {
+        setBusy(false);
+        let message = typeof result === 'number' ? `${result} refund email(s) waiting.` : result;
+        if (result && typeof result === 'object') {
+          message = `${result.sent} sent, ${result.invalid} invalid, ${result.errors} errors, ${result.trackingErrors} tracking issues, ${result.skipped} skipped.`;
+        }
+        setStatus(message || 'Done.', false);
+      }).withFailureHandler(error => {
+        setBusy(false);
+        setStatus(error.message || String(error), true);
+      });
+      if (value === undefined) runner[name]();
+      else runner[name](value);
+    }
+
+    function saveRecipient() {
+      runAction('saveAiAgentsRefundTestEmailRecipient', document.getElementById('testEmail').value);
+    }
+  </script>
+</body>
+</html>

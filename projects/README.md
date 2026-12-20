@@ -7,6 +7,7 @@ Current projects:
 - `Payment_Receipt_Onboarding` -> `projects/Payment_Receipt_Onboarding`
 - `AI_Agent_Automation` -> `projects/AI_Agent_Automation`
 - `AI_Agents_Cohort_Acceptance` -> `projects/AI_Agents_Cohort_Acceptance`
+- `AI_Agents_Refund` -> `projects/AI_Agents_Refund`
 - `AEF_Submission_Form` -> `projects/AEF_Submission_Form`
 - `AEF_Cohort_2_Registration` -> `projects/AEF_Cohort_2_Registration`
 

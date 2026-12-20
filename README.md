@@ -12,6 +12,7 @@ projects/
   Payment_Receipt_Onboarding/
   AI_Agent_Automation/
   AI_Agents_Cohort_Acceptance/
+  AI_Agents_Refund/
   AEF_Submission_Form/
   AEF_Cohort_2_Registration/
   AEF_Cohort_2_Payment_Confirmation/
@@ -34,6 +35,7 @@ scripts/
 - `Payment_Receipt_Onboarding` (green-row onboarding email workflow)
 - `AI_Agent_Automation` (registration welcome email, accepted + reminder emails, and rejection email workflow)
 - `AI_Agents_Cohort_Acceptance` (cohort acceptance payment confirmation and cohort-closing thank-you email workflows)
+- `AI_Agents_Refund` (AI Agents Fellowship refund confirmation emails)
 - `AEF_Submission_Form` (Analytics Engineering Fellowship project-submission form workflow)
 - `AEF_Cohort_2_Registration` (Cohort 2 application acknowledgement workflow)
 - `AEF_Cohort_2_Payment_Confirmation` (Cohort 2 payment-review, receipt, and confirmation workflow)
@@ -115,6 +117,7 @@ Push a specific project:
 .\scripts\clasp-project.ps1 -Project Payment_Receipt_Onboarding -Action push
 .\scripts\clasp-project.ps1 -Project AI_Agent_Automation -Action push
 .\scripts\clasp-project.ps1 -Project AI_Agents_Cohort_Acceptance -Action push
+.\scripts\clasp-project.ps1 -Project AI_Agents_Refund -Action push
 .\scripts\clasp-project.ps1 -Project AEF_Submission_Form -Action push
 .\scripts\clasp-project.ps1 -Project AEF_Cohort_2_Registration -Action push
 .\scripts\clasp-project.ps1 -Project AEF_Cohort_2_Payment_Confirmation -Action push
